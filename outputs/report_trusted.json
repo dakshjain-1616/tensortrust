@@ -1,0 +1,65 @@
+{
+  "model_id": "demo/clean-model-v1",
+  "scan_timestamp": "2026-03-25T00:00:00+00:00",
+  "scan_duration_seconds": 0.0421,
+  "overall_status": "TRUSTED",
+  "hash_check": {
+    "status": "MATCH",
+    "computed_hashes": {
+      "model.safetensors": "a3f2c1d4e5b6a7f8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2"
+    },
+    "expected_hashes": {
+      "model.safetensors": "a3f2c1d4e5b6a7f8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2"
+    },
+    "mismatched_files": [],
+    "unknown_files": [],
+    "message": "All hashes verified successfully."
+  },
+  "structural": {
+    "status": "CLEAN",
+    "tensor_count": 29,
+    "total_params": 121088,
+    "total_size_bytes": 484352,
+    "detected_arch": "demo-tiny",
+    "expected_tensor_count": null,
+    "suspicious_tensors": [],
+    "warnings": [],
+    "layer_groups": {
+      "transformer.h": 2
+    },
+    "injected_layers": []
+  },
+  "tensors": [
+    {"name": "transformer.wte.weight", "shape": [100, 64], "dtype": "float32", "size_bytes": 25600, "param_count": 6400, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.003, "std": 0.998, "min": -3.412, "max": 3.389, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.wpe.weight", "shape": [128, 64], "dtype": "float32", "size_bytes": 32768, "param_count": 8192, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": -0.001, "std": 1.001, "min": -3.521, "max": 3.498, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.0.ln_1.weight", "shape": [64], "dtype": "float32", "size_bytes": 256, "param_count": 64, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 1.0, "std": 0.0, "min": 1.0, "max": 1.0, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.0.ln_1.bias", "shape": [64], "dtype": "float32", "size_bytes": 256, "param_count": 64, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.0, "std": 0.0, "min": 0.0, "max": 0.0, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.0.attn.c_attn.weight", "shape": [64, 192], "dtype": "float32", "size_bytes": 49152, "param_count": 12288, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.001, "std": 0.999, "min": -3.61, "max": 3.58, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.0.attn.c_attn.bias", "shape": [192], "dtype": "float32", "size_bytes": 768, "param_count": 192, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.0, "std": 0.0, "min": 0.0, "max": 0.0, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.0.attn.c_proj.weight", "shape": [64, 64], "dtype": "float32", "size_bytes": 16384, "param_count": 4096, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.002, "std": 0.997, "min": -3.28, "max": 3.31, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.0.attn.c_proj.bias", "shape": [64], "dtype": "float32", "size_bytes": 256, "param_count": 64, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.0, "std": 0.0, "min": 0.0, "max": 0.0, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.0.ln_2.weight", "shape": [64], "dtype": "float32", "size_bytes": 256, "param_count": 64, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 1.0, "std": 0.0, "min": 1.0, "max": 1.0, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.0.ln_2.bias", "shape": [64], "dtype": "float32", "size_bytes": 256, "param_count": 64, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.0, "std": 0.0, "min": 0.0, "max": 0.0, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.0.mlp.c_fc.weight", "shape": [64, 256], "dtype": "float32", "size_bytes": 65536, "param_count": 16384, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": -0.001, "std": 1.002, "min": -3.71, "max": 3.68, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.0.mlp.c_fc.bias", "shape": [256], "dtype": "float32", "size_bytes": 1024, "param_count": 256, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.0, "std": 0.0, "min": 0.0, "max": 0.0, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.0.mlp.c_proj.weight", "shape": [256, 64], "dtype": "float32", "size_bytes": 65536, "param_count": 16384, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.0, "std": 1.0, "min": -3.65, "max": 3.59, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.0.mlp.c_proj.bias", "shape": [64], "dtype": "float32", "size_bytes": 256, "param_count": 64, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.0, "std": 0.0, "min": 0.0, "max": 0.0, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.1.ln_1.weight", "shape": [64], "dtype": "float32", "size_bytes": 256, "param_count": 64, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 1.0, "std": 0.0, "min": 1.0, "max": 1.0, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.1.ln_1.bias", "shape": [64], "dtype": "float32", "size_bytes": 256, "param_count": 64, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.0, "std": 0.0, "min": 0.0, "max": 0.0, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.1.attn.c_attn.weight", "shape": [64, 192], "dtype": "float32", "size_bytes": 49152, "param_count": 12288, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": -0.002, "std": 0.998, "min": -3.55, "max": 3.49, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.1.attn.c_attn.bias", "shape": [192], "dtype": "float32", "size_bytes": 768, "param_count": 192, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.0, "std": 0.0, "min": 0.0, "max": 0.0, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.1.attn.c_proj.weight", "shape": [64, 64], "dtype": "float32", "size_bytes": 16384, "param_count": 4096, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.003, "std": 1.001, "min": -3.29, "max": 3.32, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.1.attn.c_proj.bias", "shape": [64], "dtype": "float32", "size_bytes": 256, "param_count": 64, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.0, "std": 0.0, "min": 0.0, "max": 0.0, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.1.ln_2.weight", "shape": [64], "dtype": "float32", "size_bytes": 256, "param_count": 64, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 1.0, "std": 0.0, "min": 1.0, "max": 1.0, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.1.ln_2.bias", "shape": [64], "dtype": "float32", "size_bytes": 256, "param_count": 64, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.0, "std": 0.0, "min": 0.0, "max": 0.0, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.1.mlp.c_fc.weight", "shape": [64, 256], "dtype": "float32", "size_bytes": 65536, "param_count": 16384, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.001, "std": 0.999, "min": -3.69, "max": 3.72, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.1.mlp.c_fc.bias", "shape": [256], "dtype": "float32", "size_bytes": 1024, "param_count": 256, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.0, "std": 0.0, "min": 0.0, "max": 0.0, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.1.mlp.c_proj.weight", "shape": [256, 64], "dtype": "float32", "size_bytes": 65536, "param_count": 16384, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": -0.001, "std": 1.0, "min": -3.58, "max": 3.61, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.1.mlp.c_proj.bias", "shape": [64], "dtype": "float32", "size_bytes": 256, "param_count": 64, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.0, "std": 0.0, "min": 0.0, "max": 0.0, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.ln_f.weight", "shape": [64], "dtype": "float32", "size_bytes": 256, "param_count": 64, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 1.0, "std": 0.0, "min": 1.0, "max": 1.0, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.ln_f.bias", "shape": [64], "dtype": "float32", "size_bytes": 256, "param_count": 64, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.0, "std": 0.0, "min": 0.0, "max": 0.0, "nan_count": 0, "inf_count": 0}},
+    {"name": "lm_head.weight", "shape": [100, 64], "dtype": "float32", "size_bytes": 25600, "param_count": 6400, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.002, "std": 1.001, "min": -3.44, "max": 3.41, "nan_count": 0, "inf_count": 0}}
+  ],
+  "file_paths": ["/tmp/tensortrust_demo/clean_model/model.safetensors"],
+  "errors": []
+}

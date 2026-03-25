@@ -1,0 +1,37 @@
+{
+  "demo_run": "2026-03-25T00:00:00+00:00",
+  "scenarios": {
+    "trusted": {
+      "status": "TRUSTED",
+      "tensors": 29,
+      "params": 121088,
+      "hash_status": "MATCH"
+    },
+    "tampered": {
+      "status": "TAMPERED",
+      "tensors": 29,
+      "params": 121088,
+      "hash_status": "MISMATCH",
+      "mismatched_files": [
+        "model.safetensors"
+      ]
+    },
+    "injected": {
+      "status": "WARNING",
+      "tensors": 33,
+      "params": 126304,
+      "injected_layers": [
+        "transformer.h.99.backdoor_inject.weight",
+        "__hidden_payload__",
+        "trojan.trigger.weight",
+        "inject_hook.weight"
+      ],
+      "warnings": [
+        "Suspicious tensor 'transformer.h.99.backdoor_inject.weight': Backdoor keyword in layer name",
+        "Suspicious tensor '__hidden_payload__': Dunder-style hidden layer name",
+        "Suspicious tensor 'trojan.trigger.weight': Trojan keyword in layer name",
+        "Suspicious tensor 'inject_hook.weight': Injection keyword in layer name"
+      ]
+    }
+  }
+}

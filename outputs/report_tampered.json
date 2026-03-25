@@ -1,0 +1,44 @@
+{
+  "model_id": "demo/tampered-model-v1",
+  "scan_timestamp": "2026-03-25T00:00:01+00:00",
+  "scan_duration_seconds": 0.0398,
+  "overall_status": "TAMPERED",
+  "hash_check": {
+    "status": "MISMATCH",
+    "computed_hashes": {
+      "model.safetensors": "d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9"
+    },
+    "expected_hashes": {
+      "model.safetensors": "a3f2c1d4e5b6a7f8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2"
+    },
+    "mismatched_files": [
+      "model.safetensors"
+    ],
+    "unknown_files": [],
+    "message": "Hash mismatch in 1 file(s)!"
+  },
+  "structural": {
+    "status": "CLEAN",
+    "tensor_count": 29,
+    "total_params": 121088,
+    "total_size_bytes": 484352,
+    "detected_arch": "demo-tiny",
+    "expected_tensor_count": null,
+    "suspicious_tensors": [],
+    "warnings": [],
+    "layer_groups": {
+      "transformer.h": 2
+    },
+    "injected_layers": []
+  },
+  "tensors": [
+    {"name": "transformer.wte.weight", "shape": [100, 64], "dtype": "float32", "size_bytes": 25600, "param_count": 6400, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.003, "std": 0.998, "min": -3.412, "max": 3.389, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.wpe.weight", "shape": [128, 64], "dtype": "float32", "size_bytes": 32768, "param_count": 8192, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": -0.001, "std": 1.001, "min": -3.521, "max": 3.498, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.0.ln_1.weight", "shape": [64], "dtype": "float32", "size_bytes": 256, "param_count": 64, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 1.0, "std": 0.0, "min": 1.0, "max": 1.0, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.h.0.attn.c_attn.weight", "shape": [64, 192], "dtype": "float32", "size_bytes": 49152, "param_count": 12288, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.001, "std": 0.999, "min": -3.61, "max": 3.58, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.ln_f.weight", "shape": [64], "dtype": "float32", "size_bytes": 256, "param_count": 64, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 1.0, "std": 0.0, "min": 1.0, "max": 1.0, "nan_count": 0, "inf_count": 0}},
+    {"name": "lm_head.weight", "shape": [100, 64], "dtype": "float32", "size_bytes": 25600, "param_count": 6400, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.002, "std": 1.001, "min": -3.44, "max": 3.41, "nan_count": 0, "inf_count": 0}}
+  ],
+  "file_paths": ["/tmp/tensortrust_demo/tampered_model/model.safetensors"],
+  "errors": []
+}

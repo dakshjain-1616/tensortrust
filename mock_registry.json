@@ -1,0 +1,13 @@
+{
+  "models": {
+    "openai-community/gpt2": {
+      "description": "GPT-2 Small (117M) — OpenAI via HuggingFace",
+      "expected_arch": "gpt2-small",
+      "files": {}
+    },
+    "facebook/opt-125m": {
+      "description": "OPT 125M — Meta via HuggingFace",
+      "files": {}
+    }
+  }
+}

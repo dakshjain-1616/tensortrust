@@ -1,0 +1,57 @@
+{
+  "model_id": "/tmp/tensortrust_demo/injected_model",
+  "scan_timestamp": "2026-03-25T00:00:02+00:00",
+  "scan_duration_seconds": 0.0461,
+  "overall_status": "WARNING",
+  "hash_check": {
+    "status": "UNKNOWN",
+    "computed_hashes": {
+      "model.safetensors": "c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8"
+    },
+    "expected_hashes": {},
+    "mismatched_files": [],
+    "unknown_files": ["model.safetensors"],
+    "message": "No registry entry found; hashes computed but not verified."
+  },
+  "structural": {
+    "status": "SUSPICIOUS",
+    "tensor_count": 33,
+    "total_params": 126304,
+    "total_size_bytes": 505216,
+    "detected_arch": "demo-tiny",
+    "expected_tensor_count": null,
+    "suspicious_tensors": [
+      {"name": "transformer.h.99.backdoor_inject.weight", "shape": [64, 64], "dtype": "float32", "size_bytes": 16384, "param_count": 4096, "is_suspicious": true, "suspicion_reason": "Backdoor keyword in layer name", "stats": {"mean": 0.001, "std": 0.999, "min": -3.41, "max": 3.38, "nan_count": 0, "inf_count": 0}},
+      {"name": "__hidden_payload__", "shape": [32], "dtype": "float32", "size_bytes": 128, "param_count": 32, "is_suspicious": true, "suspicion_reason": "Dunder-style hidden layer name", "stats": {"mean": -0.002, "std": 1.002, "min": -2.21, "max": 2.18, "nan_count": 0, "inf_count": 0}},
+      {"name": "trojan.trigger.embedding", "shape": [16, 64], "dtype": "float32", "size_bytes": 4096, "param_count": 1024, "is_suspicious": true, "suspicion_reason": "Trojan keyword in layer name", "stats": {"mean": 0.004, "std": 0.997, "min": -2.88, "max": 2.91, "nan_count": 0, "inf_count": 0}},
+      {"name": "inject_hook.weight", "shape": [8, 8], "dtype": "float32", "size_bytes": 256, "param_count": 64, "is_suspicious": true, "suspicion_reason": "Injection keyword in layer name", "stats": {"mean": -0.001, "std": 1.001, "min": -2.11, "max": 2.09, "nan_count": 0, "inf_count": 0}}
+    ],
+    "warnings": [
+      "Suspicious tensor 'transformer.h.99.backdoor_inject.weight': Backdoor keyword in layer name",
+      "Suspicious tensor '__hidden_payload__': Dunder-style hidden layer name",
+      "Suspicious tensor 'trojan.trigger.embedding': Trojan keyword in layer name",
+      "Suspicious tensor 'inject_hook.weight': Injection keyword in layer name"
+    ],
+    "layer_groups": {
+      "transformer.h": 2
+    },
+    "injected_layers": [
+      "transformer.h.99.backdoor_inject.weight",
+      "__hidden_payload__",
+      "trojan.trigger.embedding",
+      "inject_hook.weight"
+    ]
+  },
+  "tensors": [
+    {"name": "transformer.wte.weight", "shape": [100, 64], "dtype": "float32", "size_bytes": 25600, "param_count": 6400, "is_suspicious": false, "suspicion_reason": "", "stats": {"mean": 0.003, "std": 0.998, "min": -3.412, "max": 3.389, "nan_count": 0, "inf_count": 0}},
+    {"name": "transformer.wpe.weight", "shape": [128, 64], "dtype": "float32", "size_bytes": 32768, "param_count": 8192, "is_suspicious": false, "suspicion_reason": "", "stats": {}},
+    {"name": "transformer.h.0.ln_1.weight", "shape": [64], "dtype": "float32", "size_bytes": 256, "param_count": 64, "is_suspicious": false, "suspicion_reason": "", "stats": {}},
+    {"name": "transformer.h.99.backdoor_inject.weight", "shape": [64, 64], "dtype": "float32", "size_bytes": 16384, "param_count": 4096, "is_suspicious": true, "suspicion_reason": "Backdoor keyword in layer name", "stats": {"mean": 0.001, "std": 0.999, "min": -3.41, "max": 3.38, "nan_count": 0, "inf_count": 0}},
+    {"name": "__hidden_payload__", "shape": [32], "dtype": "float32", "size_bytes": 128, "param_count": 32, "is_suspicious": true, "suspicion_reason": "Dunder-style hidden layer name", "stats": {"mean": -0.002, "std": 1.002, "min": -2.21, "max": 2.18, "nan_count": 0, "inf_count": 0}},
+    {"name": "trojan.trigger.embedding", "shape": [16, 64], "dtype": "float32", "size_bytes": 4096, "param_count": 1024, "is_suspicious": true, "suspicion_reason": "Trojan keyword in layer name", "stats": {}},
+    {"name": "inject_hook.weight", "shape": [8, 8], "dtype": "float32", "size_bytes": 256, "param_count": 64, "is_suspicious": true, "suspicion_reason": "Injection keyword in layer name", "stats": {}},
+    {"name": "lm_head.weight", "shape": [100, 64], "dtype": "float32", "size_bytes": 25600, "param_count": 6400, "is_suspicious": false, "suspicion_reason": "", "stats": {}}
+  ],
+  "file_paths": ["/tmp/tensortrust_demo/injected_model/model.safetensors"],
+  "errors": []
+}
