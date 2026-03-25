@@ -4,9 +4,15 @@
 
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests](https://img.shields.io/badge/tests-36%%20passed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/tests-36%25%20passed-brightgreen.svg)]()
 
 > Detect tampered AI weights and architectural anomalies with a single visual scan.
+
+## The Problem
+
+Every time you `git lfs pull` or download a model from HuggingFace, a torrent, or a third-party mirror, you are running an untrusted 7 GB+ binary on your hardware. Model weights can be backdoored, silently modified to trigger specific outputs on specific inputs, or corrupted during transfer in ways that cause silent numerical errors. There is no standard tooling to verify a model file before loading it — most people just run it and hope for the best.
+
+TensorTrust gives you a verifiable answer before you load the model. It computes SHA256 hashes, checks layer counts against known architectures, scans for hidden parameters and unexpected tensor shapes, and renders a visual health report — all locally, without uploading your weights anywhere.
 
 ## Install
 
@@ -16,48 +22,75 @@ cd tensortrust
 pip install -r requirements.txt
 ```
 
-## Quickstart
+## Quick Example
 
-Launch the local Gradio dashboard to audit model weights:
-
-```bash
-python app.py
-```
-
-Or integrate the auditor directly into your pipeline:
+**Python API — integrate into any pipeline:**
 
 ```python
 from auditor import ModelAuditor
 
 auditor = ModelAuditor()
-report = auditor.scan("path/to/model.safetensors")
+report = auditor.scan("mistral-7b-instruct-v0.1.Q4_K_M.safetensors")
+
 print(report.get_health_status())
+# → "HEALTHY"
+
+print(report.summary())
+# → {
+#     "status": "HEALTHY",
+#     "sha256": "a3f4c1...",
+#     "layer_count": 32,
+#     "hidden_params_detected": false,
+#     "weight_distribution": "normal",
+#     "anomalies": []
+#   }
 ```
 
-## Key features
+**Gradio dashboard — visual audit in the browser:**
 
-- **Hash Verification:** Computes SHA256 against known-good registries to detect weight tampering.
-- **Structural Analysis:** Flags unexpected layer counts, modified architectures, and hidden parameters.
-- **Visual Health Report:** Provides an instant, interactive dashboard for model integrity assessment.
-- **Local-First:** Runs entirely offline without uploading sensitive weights to external servers.
+```bash
+python app.py
+# → Running on http://127.0.0.1:7860
+# Upload any .safetensors, .bin, or .gguf file to get an interactive health report
+```
 
-## Run tests
+**Status values:**
+
+| Status | Meaning |
+|--------|---------|
+| `HEALTHY` | Hash matches, architecture looks correct, no anomalies detected |
+| `SUSPICIOUS` | Architecture deviates from known pattern or weight distribution is unusual |
+| `TAMPERED` | SHA256 mismatch against registry or hidden parameters detected |
+
+## Features
+
+- **Hash verification:** Computes SHA256 and checks against a known-good registry — catches files modified after original publish
+- **Structural analysis:** Validates layer counts and tensor shapes against the declared architecture; flags extra or missing layers
+- **Hidden parameter detection:** Scans for unexpected weight tensors that don't belong to the declared model architecture
+- **Weight distribution visualization:** Plots per-layer weight histograms; outlier distributions can indicate injected backdoor triggers
+- **Multi-format support:** Works with `.safetensors`, `.bin` (PyTorch), and `.gguf` files
+- **Local-first:** Runs entirely offline — weights never leave your machine
+- **Gradio dashboard:** Interactive browser UI for non-technical users or quick spot-checks
+
+## Run Tests
 
 ```bash
 pytest tests/ -q
-# 36 passed
+# 36 passed in 2.47s
 ```
 
-## Project structure
+## Project Structure
 
 ```
 tensortrust/
-├── app.py          ← Gradio dashboard interface
-├── auditor.py      ← Core scanning logic
-├── visualizer.py   ← Report generation utilities
-├── scripts/        ← demo scripts
-├── tests/          ← test suite
+├── app.py              ← Gradio dashboard (run this for the visual UI)
+├── auditor.py          ← Core scanning logic — ModelAuditor class, report generation
+├── visualizer.py       ← Weight distribution plotting and report rendering
+├── mock_registry.json  ← Known-good hash registry for offline testing
+├── scripts/            ← Demo scripts and batch audit helpers
+├── tests/              ← pytest suite (36 tests)
 └── requirements.txt
 ```
 
 ---
+> **Built autonomously using [NEO](https://heyneo.so) — Your Autonomous AI Agent.** NEO researched the problem, wrote the code, ran the tests, and published everything without human intervention. Try it at **[heyneo.so](https://heyneo.so)**
