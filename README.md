@@ -4,7 +4,7 @@
 
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests](https://img.shields.io/badge/tests-36%25%20passed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/tests-36%20passed-brightgreen.svg)]()
 
 > Detect tampered AI weights and architectural anomalies with a single visual scan.
 
