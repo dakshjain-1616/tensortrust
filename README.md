@@ -6,6 +6,80 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Tests](https://img.shields.io/badge/tests-36%20passed-brightgreen.svg)]()
 
+## Quickstart
+
+Run TensorTrust locally to audit a model:
+
+```python
+from auditor import ModelAuditor
+
+# Initialize auditor
+auditor = ModelAuditor()
+
+# Scan a model file
+report = auditor.scan("mistral-7b-instruct-v0.1.Q4_K_M.safetensors")
+
+# Get health status
+print(report.get_health_status())
+# → "HEALTHY"
+
+# View detailed report
+print(report.summary())
+```
+
+Or launch the Gradio dashboard:
+
+```bash
+python app.py
+# Running on http://127.0.0.1:7860
+```
+
+## Example Output
+
+Example audit report for a tampered model:
+
+```json
+{
+  "model_id": "demo/tampered-model-v1",
+  "overall_status": "TAMPERED",
+  "hash_check": {
+    "status": "MISMATCH",
+    "computed_hashes": {
+      "model.safetensors": "d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9"
+    },
+    "expected_hashes": {
+      "model.safetensors": "a3f2c1d4e5b6a7f8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2"
+    },
+    "mismatched_files": ["model.safetensors"]
+  },
+  "structural": {
+    "status": "CLEAN",
+    "tensor_count": 29,
+    "total_params": 121088,
+    "detected_arch": "demo-tiny"
+  }
+}
+```
+
+## Pipeline Diagram
+
+```mermaid
+graph TD
+    A[Model File] --> B{Safetensors/PyTorch}
+    B --> C[Hash Verification]
+    B --> D[Structural Analysis]
+    C --> E{SHA256 Match?}
+    D --> F{Layer Count Correct?}
+    D --> G{Suspicious Layers?}
+    E --> H[Trusted]
+    E --> I[Tampered]
+    F --> J[Suspicious]
+    G --> J
+    H --> K[Health Report]
+    I --> K
+    J --> K
+```
+
 > Detect tampered AI weights and architectural anomalies with a single visual scan.
 
 ## The Problem
